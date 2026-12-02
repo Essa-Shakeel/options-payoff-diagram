@@ -1,0 +1,11 @@
+{
+  "features": [
+    "Builds calls, puts and stock legs, long or short, with a contract multiplier switch",
+    "Preset strategies: covered call, protective put, spreads, straddle, strangle, iron condor and butterfly",
+    "Payoff chart at expiry with a zero line",
+    "Breakevens, max profit, max loss and net premium, with unlimited sides flagged",
+    "Saves your legs in the browser"
+  ],
+  "how": "Each option leg pays `max(S - K, 0)` for a call or `max(K - S, 0)` for a put at expiry, minus its premium. Profit per leg is `sign x qty x 100 x (payoff - premium)`. Breakevens are found where the summed curve crosses zero, and max profit or loss is read from the curve, with a side marked unlimited when the curve keeps rising or falling past the last strike.",
+  "topics": ["options", "covered-call", "options-strategies", "investing"]
+}

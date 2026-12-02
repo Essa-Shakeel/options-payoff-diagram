@@ -1,0 +1,14 @@
+{
+  "name": "options-payoff-diagram",
+  "version": "1.0.0",
+  "description": "Build any multi-leg options strategy and see the payoff at expiry, breakevens and max risk.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/options-payoff-diagram/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}

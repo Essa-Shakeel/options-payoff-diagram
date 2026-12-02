@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" style="--accent:#7c3aed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Options Payoff Diagram · Free Open-Source Calculator</title>
+<meta name="description" content="Build any multi-leg options strategy and see the payoff at expiry, breakevens and max risk.">
+<meta property="og:title" content="Options Payoff Diagram">
+<meta property="og:description" content="Build any multi-leg options strategy and see the payoff at expiry, breakevens and max risk.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/options-payoff-diagram/">
+<meta property="og:image" content="https://essa-shakeel.github.io/options-payoff-diagram/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/options-payoff-diagram/assets/og.png">
+<meta name="theme-color" content="#7c3aed">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#44 · Investing</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/options-payoff-diagram">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Options Payoff Diagram</h1>
+    <p class="lead">Build any multi-leg options strategy and see the payoff at expiry, breakevens and max risk.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your numbers</h2>
+      <div class="row">
+        <label class="field"><span>Underlying price</span><input type="number" name="spot" value="142.80" min="0" step="any"><small>Sets strikes when you load a preset</small></label>
+        <label class="field"><span>Preset</span>
+          <select id="preset">
+            <option>Covered call</option>
+            <option>Long call</option>
+            <option>Protective put</option>
+            <option>Bull call spread</option>
+            <option>Straddle</option>
+            <option>Strangle</option>
+            <option>Iron condor</option>
+            <option>Butterfly</option>
+          </select>
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" name="mult" checked> Options cover 100 shares per contract</label>
+      <h3>Legs</h3>
+      <p class="muted">Stock legs use the entry price and share count. Option legs use the premium per share and the number of contracts.</p>
+      <div id="legs"></div>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <div class="chart"><canvas id="chart" role="img" aria-label="Line chart of profit or loss at expiry against the underlying price, with a zero line"></canvas></div>
+      <h3>Key prices</h3>
+      <div id="table"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>Each leg is priced at expiry, when the option either pays out or expires worthless. A long call pays <code>max(S - K, 0)</code> per share, a long put pays <code>max(K - S, 0)</code>, and a stock leg gains <code>S - entry</code> per share. The leg's premium is subtracted from its payoff, and short legs take the opposite sign.</p>
+    <p>The profit or loss for a leg is <code>sign x qty x multiplier x (payoff - premium)</code>. The multiplier is 100 for option contracts and 1 for stock. The chart adds the legs together across a range of expiry prices from zero to 1.6 times the highest strike.</p>
+    <p>Breakevens are the prices where the total crosses zero. The curve is straight between strikes, so the tool finds each crossing by linear interpolation. Max profit and max loss are read from the curve. If the curve still rises or falls past the last strike, that side is shown as unlimited.</p>
+    <p>Net premium is the cash you receive (positive) or pay (negative) for the option legs, before any stock cost. Assumptions: the payoff is at expiry only, with no early assignment, commissions, dividends or taxes. Preset premiums are rough estimates. Replace them with live quotes before you trade.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/options-payoff-diagram">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>
